@@ -9,7 +9,7 @@ from __future__ import annotations
 
 SCHEMA_VERSION = "1.0.0"
 SCHEMA_VERSION_RELEASE = "1.1.0"   # adds span role "inserted_synthetic"; release 0.1.0 rows
-BENCHMARK_VERSION = "0.1.0"
+BENCHMARK_VERSION = "0.1.1"
 
 LEXGLUE_DATASET = "coastalcph/lex_glue"
 LEXGLUE_CONFIG = "scotus"

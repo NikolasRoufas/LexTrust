@@ -3,6 +3,13 @@
 All notable changes to LexTrust are documented here. Versions follow the released data: a change to any released
 item or configuration increases the version.
 
+## 0.1.1 (2026-12-15), preliminary
+
+- The released Parquet files are written in row groups of 200 rows. In 0.1.0 the `scotus_robustness` test split
+  was one 344 MB row group, which exceeded the Hugging Face dataset viewer's scan limit. Items and their content
+  are identical to 0.1.0; only the file encoding and therefore the published checksums change.
+- The dataset card documents the reduced field set of `scotus_temporal`.
+
 ## 0.1.0 (2026-12-15), preliminary
 
 First public release (SCOTUS). No item has been verified by a human annotator.

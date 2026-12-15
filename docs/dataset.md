@@ -77,7 +77,7 @@ after a caption, notice or counsel line. Version 0.1.0 corrects these rules; see
 
 `human_verified` is `True` only for the last two tiers; it is `False` for every released item. The column
 `review_status` states how each item was checked: `rule_derived` for every released item (built by rules, checked by
-automated audits); `ai_screened` and `human_verified` are not used in 0.1.0. A sample of items built with an earlier
+automated audits); `ai_screened` and `human_verified` are not used in 0.1.x. A sample of items built with an earlier
 generator was screened with AI assistance to find construction errors; those judgements are not validation, are not
 transferred to the 0.1.0 items and are not released.
 

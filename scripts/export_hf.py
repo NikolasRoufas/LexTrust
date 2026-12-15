@@ -21,6 +21,8 @@ from lextrust.constants import BENCHMARK_VERSION, LABEL_NAMES, LEXGLUE_REVISION,
 from lextrust.datasets.loader import build_config  # noqa: E402
 from lextrust.perturbations.generators import GENERATOR_VERSION_V3  # noqa: E402
 
+ROW_GROUP = 200  # rows per Parquet row group, small enough for the Hub dataset viewer
+
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", default=str(ROOT / "release/hf"))
 a = ap.parse_args()
@@ -35,7 +37,7 @@ for cfg, splits in SPLITS.items():
         if cfg != "scotus" and cfg != "scotus_temporal":
             df = df.drop(columns=["schema_version"])
         (out / cfg).mkdir(parents=True, exist_ok=True)
-        df.to_parquet(out / cfg / f"{s}.parquet", index=False)
+        df.to_parquet(out / cfg / f"{s}.parquet", index=False, row_group_size=ROW_GROUP)  # small groups for the Hub viewer
         counts[(cfg, s)] = len(df)
 da = json.load(open(ROOT / "reports/data_audit.json"))
 ar = json.load(open(ROOT / "reports/audit_release.json"))
@@ -351,7 +353,9 @@ without independent validation; drawing conclusions about courts or judges.
 
 ## Version history
 
-- **0.1.0** (this release, preliminary). Challenge items are regenerated from the same sampled cases, splits,
+- **0.1.1** (this release, preliminary). Same items as 0.1.0; the Parquet files are written in row groups of
+  {ROW_GROUP} rows so that the dataset viewer can read every split.
+- **0.1.0** (preliminary). Challenge items are regenerated from the same sampled cases, splits,
   distractor classes, terms and citations as the internal pilot build, with corrected rules: insertion placement,
   neutral templates, majority-only variants without residual headings, a length-matched tail control and a new
   evidence extractor. An AI-assisted screen of 320 pilot items identified the errors; it is not validation, and

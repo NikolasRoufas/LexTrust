@@ -1,5 +1,5 @@
 {
- "description": "SHA-256 of the files produced by 'lextrust build' (LexGLUE revision c23fdff1, SCDB 2026-01) and of the released Parquet files (scripts/export_hf.py). Release 0.1.0 (generator 3.0.0, extractor 2.0.0); release files verified by a repeated build on 2026-12-15. 'content' holds SHA-256 of the CSV serialisation without the acquisition_date column (download date), for files that contain it.",
+ "description": "SHA-256 of the files produced by 'lextrust build' (LexGLUE revision c23fdff1, SCDB 2026-01) and of the released Parquet files (scripts/export_hf.py). Release 0.1.1 (generator 3.0.0, extractor 2.0.0; Parquet row groups of 200 rows); release files verified by a repeated build on 2026-12-15. 'content' holds SHA-256 of the CSV serialisation without the acquisition_date column (download date), for files that contain it.",
  "build": {
   "data/processed/scotus_documents.parquet": "525916427bf138c07c036c4025c534d3e9bd2b7824b0edaa8a05a9884008fee9",
   "data/processed/scotus_segments.json": "4b76281e46bbc82436db76bb100723aee9303469fe5f0871193e5c0e4da30cbd",
@@ -14,16 +14,16 @@
   "data/splits/release_manifest.json": "9dd18cd9255e986ca2b5987d1a5e4aaf396215b42299f22b93265810a6f22f3f"
  },
  "release_parquet": {
-  "scotus/test.parquet": "3d494da27c736acf68e2d04db798050b44a1a01b8aaf1f0f39508e68b07d0e4b",
-  "scotus/train.parquet": "b1157941b640cf8d8a2057bcd6b885212d1f175a6f4b0c0a34479542dc949c31",
-  "scotus/validation.parquet": "ea040b26d2ebba72325b49ac156aa538c7563c37c0a32795f14f1cb12d1667de",
-  "scotus_abstention/test.parquet": "68a682b79345b01bf1035b818b8c612b584ff38ea518888a11f69cc704f24e24",
+  "scotus/test.parquet": "4a370a34d197319cabb525f686823cae2db63037fe574c383e156e25780075a1",
+  "scotus/train.parquet": "5172920c0e921ed69adea49adad7d07096baa330038f510528955e4817501358",
+  "scotus/validation.parquet": "52381a1ceb4741267d46cbe88666de98c6b357662c80b866e0db570667730366",
+  "scotus_abstention/test.parquet": "ffa81fdf5a923605d9384bec99aec70aa440b991d7b83c044ba5e74461b50928",
   "scotus_abstention/validation.parquet": "e53a19506e0647ec05cf1b990b793eae49128b1332be36a800c753a65c3b96eb",
-  "scotus_evidence/test.parquet": "3001f2413712d0b4af02728d2d63e2d1f089acbf18f8358273d8aa71982dc2ad",
+  "scotus_evidence/test.parquet": "68497e732173eb60e104d1ed8833fcae8d9a1e8f5c8d6f9a8fd76ee92ad387e6",
   "scotus_evidence/validation.parquet": "1bbff261401def99d6ccfda89bd5009776c9b74aef30334be9928a67daf75eac",
-  "scotus_robustness/test.parquet": "db2d33962a96684f3eb68e7e2f751621f5899413b27a333ca1c8570a879b6d7f",
-  "scotus_robustness/validation.parquet": "b4289321b67a7c4db50f16472249ccca165d0ca4ab833040f5c229c886766f50",
-  "scotus_temporal/test.parquet": "c37b0be2af2e54da2e386368f252f172e421b8609a4c91bc2d663404740dc001"
+  "scotus_robustness/test.parquet": "f8f11b7ad5d1de138773a032280ac5641868d1b1fa57f0b52c6d498cce3824d4",
+  "scotus_robustness/validation.parquet": "83eded5cd4c68e09593ff5a00d3e15742837c7e24f6df1bb5176efce3485123c",
+  "scotus_temporal/test.parquet": "0fcf5794facd5c7b547bbfaaa9be7ba6c6a0ded0b24e9682894ef31ddfafddf7"
  },
  "content": {
   "data/processed/scotus_documents.parquet": "f2e9e91169e3ddac4a52e4037fbc940bf9f5154b99ff7e476720990d6e99e004"

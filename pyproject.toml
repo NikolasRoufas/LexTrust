@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lextrust"
-version = "0.1.0"
+version = "0.1.1"
 description = "LexTrust: a diagnostic benchmark for robustness, faithfulness and explainability in legal language understanding"
 readme = "README.md"
 requires-python = ">=3.10"
