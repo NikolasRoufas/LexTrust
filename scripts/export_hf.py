@@ -164,7 +164,8 @@ are not released as ground truth.
 
 ### `scotus` and `scotus_temporal`
 
-One row per LexGLUE-SCOTUS document.
+One row per LexGLUE-SCOTUS document. `scotus` has all fields below. `scotus_temporal` covers the test split and
+keeps only `doc_id`, `lexglue_split`, `text`, `label`, `decision_date`, `term`, `scdb_case_id` and `year_bin`.
 
 | field | description |
 |---|---|
