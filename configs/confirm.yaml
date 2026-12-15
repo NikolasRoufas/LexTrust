@@ -1,0 +1,26 @@
+# LexTrust v0.2 held-out challenge set (generator 2.0.0).
+# Built from LexGLUE-test documents that are NOT v0.1 test cases. The configuration is frozen; do not edit.
+name: scotus_confirm
+seed: 20261215
+exclude_manifest: data/splits/pilot_manifest.json
+source:
+  documents: data/processed/scotus_documents.parquet
+  segments: data/processed/scotus_segments.json
+  scdb_csv: data/raw/scdb/SCDB_2026_01_caseCentered_Docket.csv
+sampling:
+  test_cases: all_remaining
+  dev_cases: 0
+  min_per_class: 0
+  exclude_quality_flags: [web_boilerplate, statement_or_cert_denial]
+  require_alignment: [high, medium]
+  require_segmentation: ok
+lexicon:
+  fit_on: train
+  top_k: 40
+  neutral_k: 400
+perturbations:
+  term_pool_top: 25
+  lexical_doses: [4, 16]
+  citation_doses: [2, 6]
+generator: "2.0.0"
+min_distractor_train_support: 30   # excludes Miscellaneous (3 train documents)

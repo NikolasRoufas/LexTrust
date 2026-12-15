@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use LexTrust, please cite it as below, and also cite LexGLUE and the Supreme Court Database."
+title: "LexTrust: A Diagnostic Benchmark for Robustness, Faithfulness and Explainability in Legal Language Understanding"
+abstract: "LexTrust extends the U.S. Supreme Court issue-area task of LexGLUE with matched-control perturbations, structural probes, silver evidence spans, caption-only abstention probes and a temporal view, to test whether legal text classifiers rely on legally relevant content."
+version: 0.1.0
+date-released: 2026-12-15
+authors:
+  - family-names: Roufas
+    given-names: Nikolaos
+repository-code: "https://github.com/NikolasRoufas/LexTrust"
+url: "https://huggingface.co/datasets/kanekiii/lextrust"
+license: MIT
+type: software
+keywords:
+  - legal NLP
+  - benchmark
+  - robustness
+  - faithfulness
+  - explainability
+  - calibration
+references:
+  - type: conference-paper
+    title: "LexGLUE: A Benchmark Dataset for Legal Language Understanding in English"
+    authors:
+      - family-names: Chalkidis
+        given-names: Ilias
+      - family-names: Jana
+        given-names: Abhik
+      - family-names: Hartung
+        given-names: Dirk
+      - family-names: Bommarito
+        given-names: Michael
+      - family-names: Androutsopoulos
+        given-names: Ion
+      - family-names: Katz
+        given-names: Daniel Martin
+      - family-names: Aletras
+        given-names: Nikolaos
+    year: 2022
+    doi: "10.18653/v1/2022.acl-long.297"

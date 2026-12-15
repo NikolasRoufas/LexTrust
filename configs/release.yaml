@@ -1,0 +1,6 @@
+# LexTrust 0.1.0 release configuration.
+# Same sampled cases, splits, distractors, terms and citations as configs/pilot.yaml (frozen); corrected
+# segmentation (v2), generator (3.0.0) and evidence extractor (2.0.0). See docs/dataset.md, "Versions".
+name: scotus_release_0_1_0
+version: 0.1.0
+base_config: configs/pilot.yaml

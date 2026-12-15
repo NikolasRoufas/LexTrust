@@ -1,0 +1,20 @@
+# data and generated outputs
+data/
+runs/
+results/
+reports/
+release/
+*.parquet
+*.pt
+*.npz
+*.pkl
+*.zip
+
+# environments and caches
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.DS_Store

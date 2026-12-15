@@ -1,0 +1,27 @@
+# Baseline registry. Revisions pinned 2026-12-14. LegalBERT / LegalSENN / Hierarchical LegalBERT
+# checkpoints come from the LegalSENN study (same LexGLUE splits and training recipe).
+encoders:
+  bert:
+    hf: google-bert/bert-base-uncased
+    revision: 86b5e0934494bd15c9632b12f734a8a67f723594
+    license: apache-2.0
+  roberta:
+    hf: FacebookAI/roberta-base
+    revision: e2da8e2f811d1448a5b465c236feacd80ffbac7b
+    license: mit
+  deberta:
+    hf: microsoft/deberta-v3-base
+    revision: 8ccc9b6f36199bec6961081d44eb72fb3f7353f3
+    license: mit
+  modernbert:
+    hf: answerdotai/ModernBERT-base
+    revision: 8949b909ec900327062f0ebf497f51aef5e6f0c8
+    license: apache-2.0
+legalsenn_study:          # official LegalSENN checkpoints (Roufas et al., Discover AI 2026)
+  code: ${LEGALSENN_CODE}       # path to the LegalSENN code, set in the environment
+  runs: ${LEGALSENN_RUNS}       # path to the LegalSENN checkpoints, set in the environment
+  legalbert: bert_L512          # Model A, nlpaueb/legal-bert-base-uncased @15b570cb, 512 tokens
+  legalsenn: senn_K16_L512      # Model C, K=16 concepts, 512 tokens
+  hier_legalbert: hier_L8192    # hierarchical LegalBERT, 64 x 128 tokens
+seeds: [13, 21, 42]
+max_length: 512

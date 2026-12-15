@@ -1,0 +1,24 @@
+# LexTrust Phase A pilot configuration (frozen before any model was evaluated on pilot items)
+name: scotus_pilot
+seed: 20261214
+source:
+  documents: data/processed/scotus_documents.parquet
+  segments: data/processed/scotus_segments.json
+  scdb_csv: data/raw/scdb/SCDB_2026_01_caseCentered_Docket.csv
+sampling:
+  test_cases: 500          # drawn from the LexGLUE test split (1992-2017 decisions)
+  dev_cases: 150           # drawn from the LexGLUE validation split; used for generator development only
+  min_per_class: 15        # or all available cases when a class has fewer
+  exclude_quality_flags: [web_boilerplate, statement_or_cert_denial]
+  require_alignment: [high, medium]
+  require_segmentation: ok
+lexicon:
+  fit_on: train            # LexGLUE train split only
+  top_k: 40
+  neutral_k: 400
+perturbations:
+  lexical_terms_per_insertion: 4
+  term_pool_top: 25        # terms sampled from the top-25 indicative n-grams of a class
+  citations_per_insertion: 2
+  citation_pool: train_period_cases   # SCDB cases from 1946-1982 terms only
+  late_position_variant: true
