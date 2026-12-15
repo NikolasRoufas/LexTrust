@@ -60,6 +60,7 @@ manifest = {
               for (c, sp), n in counts.items()},
 }
 (out / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
+(out / ".gitattributes").write_text("*.parquet filter=lfs diff=lfs merge=lfs -text\n*.json text eol=lf\n*.md text eol=lf\n")
 an = json.load(open(ROOT / "reports/annotation_audit.json"))
 yaml_cfgs = "\n".join(
     f"- config_name: {c}\n  data_files:\n" + "\n".join(f"  - split: {s}\n    path: {c}/{s}.parquet" for s in ss)

@@ -24,8 +24,8 @@ Optional environment variables:
 
 ```bash
 lextrust download                 # LexGLUE-SCOTUS @ c23fdff1 and SCDB 2026-01 (SHA-256 verified)
-lextrust build                    # data/processed/, data/splits/
-lextrust validate                 # reports/*.json
+lextrust build                    # data/processed/ (incl. release_{dev,test}.parquet), data/splits/
+lextrust validate                 # reports/*.json; scripts/audit_release.py must report no failures
 python scripts/verify_build.py    # compare with configs/release_checksums.json
 python scripts/export_hf.py       # optional: Hub Parquet files and dataset card in release/hf/
 python scripts/verify_build.py    # now also checks the released Parquet files
@@ -51,9 +51,9 @@ for s in 13 21 42; do
   lextrust train --model roberta --seed $s
   lextrust evaluate --model roberta --run runs/roberta_L512_s$s --seed $s
 done
-lextrust evaluate                                 # results/evaluation.json
+lextrust evaluate                                 # results/evaluation_release.json
 LEXTRUST_FAITH_ATTR=embeddings_output \
-  python experiments/run_faithfulness.py --kind encoder --name deberta --run runs/deberta_L512_s13 --tag _embout
+  python experiments/run_faithfulness.py --set release --kind encoder --name deberta --run runs/deberta_L512_s13 --tag _embout
 ```
 
 GPU kernels in bf16 are not bit-deterministic: re-scoring a checkpoint reproduces stored probabilities up to small

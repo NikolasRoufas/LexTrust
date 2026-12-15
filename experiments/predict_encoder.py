@@ -24,7 +24,7 @@ ap.add_argument("--kind", choices=["encoder", "legalsenn", "hier"], required=Tru
 ap.add_argument("--name", required=True)
 ap.add_argument("--run", required=True)
 ap.add_argument("--seed", type=int, required=True)
-ap.add_argument("--set", choices=["pilot", "confirm", "release"], default="pilot",
+ap.add_argument("--set", choices=["pilot", "confirm", "release"], default="release",
                 help="pilot = frozen pilot sets; confirm = held-out set; release = 0.1.0 release sets")
 a = ap.parse_args()
 OUT_DIRS = {"pilot": "results/predictions", "confirm": "results/predictions_confirm", "release": "results/predictions_release"}

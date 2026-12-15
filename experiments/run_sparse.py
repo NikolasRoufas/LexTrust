@@ -34,7 +34,7 @@ def head_chars_fn():
     return clip
 
 
-SET = sys.argv[1] if len(sys.argv) > 1 else "pilot"   # "release" = 0.1.0 release sets
+SET = sys.argv[1] if len(sys.argv) > 1 else "release"   # "release" = 0.1.0 release sets
 docs = pd.read_parquet(ROOT / "data/processed/scotus_documents.parquet", columns=["lexglue_split", "text", "label"])
 tr, va = docs[docs.lexglue_split == "train"], docs[docs.lexglue_split == "validation"]
 items = {"pilot": evaluation_items, "confirm": confirm_items, "release": release_items}[SET](ROOT)
